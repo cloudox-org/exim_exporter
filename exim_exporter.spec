@@ -4,8 +4,8 @@
 
 Name: exim_exporter
 Version: 1.6.2
-Release: 1%{?dist}
-Summary: Prometheus exporter for the exim4 mail server.
+Release: 2%{?dist}
+Summary: Prometheus exporter for Exim mail server metrics
 License: MIT
 URL:     https://github.com/gvengel/exim_exporter
 
@@ -17,7 +17,7 @@ Source2: %{name}.default
 Requires(pre): shadow-utils
 
 %description
-Prometheus exporter for the exim4 mail server.
+Prometheus exporter for the Exim 4 mail server.
 
 %prep
 %setup -q -D -c %{name}_%{version}_linux_amd64
@@ -54,5 +54,8 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
-* Thu Apr 06 2026 Ivan Garcia <igarcia@cloudox.org> - 1.6.2
+* Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.6.2-2
+- Publish RPMs as GitHub release assets instead of copying them over SSH
+- Fix spec typos and normalize summary/changelog
+* Mon Apr 06 2026 Ivan Garcia <igarcia@cloudox.org> - 1.6.2-1
 - Initial packaging for the 1.6.2 branch
